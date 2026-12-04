@@ -25,7 +25,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Breakage Radar
         uses: Booyaka101/hass-breakage-radar@4840c0981f4600baa9713dcd3004cf970f371473 # v1.24.5
