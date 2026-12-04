@@ -1,0 +1,37 @@
+name: Breakage Radar
+
+# Flags Home Assistant APIs this integration uses that are scheduled for
+# removal, naming the release that removes them. The weekly run matters most:
+# Home Assistant announces new removals whether or not this code changes.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "0 21 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  radar:
+    name: Scheduled removals
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Breakage Radar
+        uses: Booyaka101/hass-breakage-radar@4840c0981f4600baa9713dcd3004cf970f371473 # v1.24.5
+        with:
+          # Fetch the published rules each run, so new removals are checked
+          # without bumping the pinned version above.
+          rules: index
+          # Fail only within 90 days of a removal; later ones are warnings.
+          fail-on: imminent
