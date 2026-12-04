@@ -46,8 +46,9 @@ jobs:
     strategy:
       matrix:
         # Home Assistant 2026.9 (the floor for probatio schemas) requires
-        # Python >=3.14.2, so earlier interpreters cannot install it.
-        python-version: ["3.14"]
+        # Python >=3.14.2, so earlier interpreters cannot install it. 3.15 is
+        # tested ahead of Home Assistant moving to it.
+        python-version: ["3.14", "3.15"]
 
     steps:
       - name: Checkout code
