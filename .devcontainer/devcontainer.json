@@ -1,6 +1,6 @@
 {
   "name": "Home Assistant Qustodio Dev",
-  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "image": "mcr.microsoft.com/devcontainers/python:3.15",
 
   "features": {
     "ghcr.io/devcontainers/features/git:1": {},
