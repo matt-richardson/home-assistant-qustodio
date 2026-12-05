@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.1](https://github.com/matt-richardson/home-assistant-qustodio/compare/v5.0.0...v5.0.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** update github actions ([#62](https://github.com/matt-richardson/home-assistant-qustodio/issues/62)) ([f121df6](https://github.com/matt-richardson/home-assistant-qustodio/commit/f121df6b5b8c167cf432010d24ef213630d55105))
+* **deps:** update github actions ([#64](https://github.com/matt-richardson/home-assistant-qustodio/issues/64)) ([c05fbad](https://github.com/matt-richardson/home-assistant-qustodio/commit/c05fbadcc2d7d6de7b95ac398c4ec137557686a0))
+* **deps:** update mcr.microsoft.com/devcontainers/python docker tag to v3.15 ([#63](https://github.com/matt-richardson/home-assistant-qustodio/issues/63)) ([ce225d4](https://github.com/matt-richardson/home-assistant-qustodio/commit/ce225d4ce304f93dcdc806f0be9f6c8a4e709c26))
+
 ## [5.0.0](https://github.com/matt-richardson/home-assistant-qustodio/compare/v4.0.0...v5.0.0) (2026-11-14)
 
 
