@@ -64,8 +64,8 @@ def _resolve_target(hass: HomeAssistant, device_id: str) -> ResolvedTarget:
         raise ServiceValidationError(f"Device {device_id} not found.")
 
     entries = hass.data.get(DOMAIN, {})
-    entry_id = next((eid for eid in device.config_entries if eid in entries), None)
-    if entry_id is None:
+    entry_id = device.config_entry_id
+    if entry_id not in entries:
         raise ServiceValidationError("Target is not a Qustodio profile.")
 
     coordinator = entries[entry_id]

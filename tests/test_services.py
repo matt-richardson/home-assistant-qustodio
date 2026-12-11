@@ -107,9 +107,10 @@ def _fake_hass_with_profile(allow_writes=True, profile_id="11", profile_uid="uid
     hass = MagicMock()
     hass.data = {DOMAIN: {"entry1": coordinator}}
 
-    device = MagicMock()
+    # spec'd so reading anything else, such as the deprecated config_entries, fails
+    device = MagicMock(spec=["identifiers", "config_entry_id"])
     device.identifiers = {(DOMAIN, profile_id)}
-    device.config_entries = {"entry1"}
+    device.config_entry_id = "entry1"
 
     registry = MagicMock()
     registry.async_get.return_value = device
@@ -142,6 +143,15 @@ def test_resolve_target_read_only_raises():
     hass, registry, _, _ = _fake_hass_with_profile(allow_writes=False)
     with patch("custom_components.qustodio.services.dr.async_get", return_value=registry):
         with pytest.raises(ServiceValidationError, match="read-only"):
+            services._resolve_target(hass, "device-1")
+
+
+def test_resolve_target_other_integration_device_raises():
+    """A device that belongs to another integration's config entry is rejected."""
+    hass, registry, _, _ = _fake_hass_with_profile()
+    registry.async_get.return_value.config_entry_id = "other-entry"
+    with patch("custom_components.qustodio.services.dr.async_get", return_value=registry):
+        with pytest.raises(ServiceValidationError, match="not a Qustodio profile"):
             services._resolve_target(hass, "device-1")
 
 
