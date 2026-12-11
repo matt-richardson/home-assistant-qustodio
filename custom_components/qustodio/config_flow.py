@@ -6,7 +6,7 @@ import logging
 import re
 from typing import Any
 
-import probatio as vol
+import probatio
 from homeassistant import config_entries
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
@@ -54,11 +54,11 @@ def validate_email(email: str) -> bool:
     return EMAIL_PATTERN.match(email.strip()) is not None
 
 
-STEP_USER_DATA_SCHEMA = vol.Schema(
+STEP_USER_DATA_SCHEMA = probatio.Schema(
     {
-        vol.Required(CONF_USERNAME): str,
-        vol.Required(CONF_PASSWORD): str,
-        vol.Optional(CONF_ALLOW_WRITES, default=DEFAULT_ALLOW_WRITES): bool,
+        probatio.Required(CONF_USERNAME): str,
+        probatio.Required(CONF_PASSWORD): str,
+        probatio.Optional(CONF_ALLOW_WRITES, default=DEFAULT_ALLOW_WRITES): bool,
     }
 )
 
@@ -247,10 +247,10 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
         # Show form with username pre-filled (read-only)
         username = self._reauth_entry.data[CONF_USERNAME]
 
-        reauth_schema = vol.Schema(
+        reauth_schema = probatio.Schema(
             {
-                vol.Required(CONF_USERNAME, default=username, description={"suggested_value": username}): str,
-                vol.Required(CONF_PASSWORD): str,
+                probatio.Required(CONF_USERNAME, default=username, description={"suggested_value": username}): str,
+                probatio.Required(CONF_PASSWORD): str,
             }
         )
 
@@ -290,27 +290,27 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
         current_allow_writes = self._config_entry.options.get(CONF_ALLOW_WRITES, DEFAULT_ALLOW_WRITES)
         current_admin_only = self._config_entry.options.get(CONF_REPORT_ADMIN_ONLY, DEFAULT_REPORT_ADMIN_ONLY)
 
-        options_schema = vol.Schema(
+        options_schema = probatio.Schema(
             {
-                vol.Optional(
+                probatio.Optional(
                     CONF_UPDATE_INTERVAL,
                     default=current_interval,
                     description={"suggested_value": current_interval},
-                ): vol.All(vol.Coerce(int), vol.Range(min=1, max=60)),
-                vol.Optional(
+                ): probatio.All(probatio.Coerce(int), probatio.Range(min=1, max=60)),
+                probatio.Optional(
                     CONF_ENABLE_GPS_TRACKING,
                     default=current_gps,
                 ): bool,
-                vol.Optional(
+                probatio.Optional(
                     CONF_APP_USAGE_CACHE_INTERVAL,
                     default=current_cache,
                     description={"suggested_value": current_cache},
-                ): vol.All(vol.Coerce(int), vol.Range(min=5, max=1440)),
-                vol.Optional(
+                ): probatio.All(probatio.Coerce(int), probatio.Range(min=5, max=1440)),
+                probatio.Optional(
                     CONF_ALLOW_WRITES,
                     default=current_allow_writes,
                 ): bool,
-                vol.Optional(
+                probatio.Optional(
                     CONF_REPORT_ADMIN_ONLY,
                     default=current_admin_only,
                 ): bool,

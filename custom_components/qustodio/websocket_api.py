@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
 
-import probatio as vol
+import probatio
 from homeassistant.components import websocket_api
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
@@ -171,9 +171,9 @@ def _error_code(err: QustodioException) -> str:
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): WS_TYPE_DAY_REPORT,
-        vol.Required("profile_id"): str,
-        vol.Required("date"): str,
+        probatio.Required("type"): WS_TYPE_DAY_REPORT,
+        probatio.Required("profile_id"): str,
+        probatio.Required("date"): str,
     }
 )
 @websocket_api.async_response
