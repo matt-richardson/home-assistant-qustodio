@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime, timedelta, timezone
-from typing import Any
+from typing import Any, NoReturn
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -113,7 +113,7 @@ class QustodioDataUpdateCoordinator(DataUpdateCoordinator):
         self._dismiss_all_issues()
         self._log_update_statistics(data)
 
-    def _handle_authentication_error(self, err: QustodioAuthenticationError) -> None:
+    def _handle_authentication_error(self, err: QustodioAuthenticationError) -> NoReturn:
         """Handle authentication errors and trigger reauth.
 
         Args:
@@ -133,7 +133,7 @@ class QustodioDataUpdateCoordinator(DataUpdateCoordinator):
         self._create_issue("authentication_error", "authentication_error", severity=ir.IssueSeverity.ERROR)
         raise UpdateFailed(f"Authentication failed: {err}") from err
 
-    def _handle_rate_limit_error(self, err: QustodioRateLimitError) -> None:
+    def _handle_rate_limit_error(self, err: QustodioRateLimitError) -> NoReturn:
         """Handle rate limit errors.
 
         Args:
@@ -194,7 +194,7 @@ class QustodioDataUpdateCoordinator(DataUpdateCoordinator):
             )
         raise UpdateFailed(f"Connection error: {err}") from err
 
-    def _handle_api_error(self, err: QustodioAPIError) -> None:
+    def _handle_api_error(self, err: QustodioAPIError) -> NoReturn:
         """Handle API errors.
 
         Args:
@@ -214,7 +214,7 @@ class QustodioDataUpdateCoordinator(DataUpdateCoordinator):
         )
         raise UpdateFailed(f"API error: {err}") from err
 
-    def _handle_data_error(self, err: QustodioDataError) -> None:
+    def _handle_data_error(self, err: QustodioDataError) -> NoReturn:
         """Handle data parsing errors.
 
         Args:
@@ -233,7 +233,7 @@ class QustodioDataUpdateCoordinator(DataUpdateCoordinator):
             )
         raise UpdateFailed(f"Data error: {err}") from err
 
-    def _handle_generic_qustodio_error(self, err: QustodioException) -> None:
+    def _handle_generic_qustodio_error(self, err: QustodioException) -> NoReturn:
         """Handle generic Qustodio errors.
 
         Args:
@@ -250,7 +250,7 @@ class QustodioDataUpdateCoordinator(DataUpdateCoordinator):
         )
         raise UpdateFailed(f"Error: {err}") from err
 
-    def _handle_unexpected_error(self, err: Exception) -> None:
+    def _handle_unexpected_error(self, err: Exception) -> NoReturn:
         """Handle unexpected errors.
 
         Args:
