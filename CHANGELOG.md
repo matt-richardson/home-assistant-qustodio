@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.3](https://github.com/matt-richardson/home-assistant-qustodio/compare/v5.0.2...v5.0.3) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update booyaka101/hass-breakage-radar action to v1.27.0 ([#77](https://github.com/matt-richardson/home-assistant-qustodio/issues/77)) ([43a185d](https://github.com/matt-richardson/home-assistant-qustodio/commit/43a185d8093e0a5250a6b359d0b417c1b5da12ed))
+* **deps:** update pre-commit hook compilerla/conventional-pre-commit to v4 ([#85](https://github.com/matt-richardson/home-assistant-qustodio/issues/85)) ([cb6eaec](https://github.com/matt-richardson/home-assistant-qustodio/commit/cb6eaecc83254ab45e3719a373c42a2e983de307))
+* **deps:** update pre-commit hook google/yamlfmt to v0.21.0 ([#79](https://github.com/matt-richardson/home-assistant-qustodio/issues/79)) ([fd66248](https://github.com/matt-richardson/home-assistant-qustodio/commit/fd66248c58c178ae57d04751fb684cfbd37474b6))
+* **deps:** update pre-commit hook igorshubovych/markdownlint-cli to v0.50.1 ([#80](https://github.com/matt-richardson/home-assistant-qustodio/issues/80)) ([9f8126d](https://github.com/matt-richardson/home-assistant-qustodio/commit/9f8126d02dd068289c0aeecdea6bc414dbbae11f))
+* **deps:** update pre-commit hook pre-commit/mirrors-mypy to v2 ([#86](https://github.com/matt-richardson/home-assistant-qustodio/issues/86)) ([11fcef5](https://github.com/matt-richardson/home-assistant-qustodio/commit/11fcef596b2a1ca53eb36d323f181eb9a0cf9a01))
+* **deps:** update pre-commit hook pre-commit/pre-commit-hooks to v6 ([#87](https://github.com/matt-richardson/home-assistant-qustodio/issues/87)) ([b766049](https://github.com/matt-richardson/home-assistant-qustodio/commit/b766049c8f16bbc80ec4c35aa77de4624b7c5825))
+* **deps:** update pre-commit hook psf/black to v26.12.0 ([#83](https://github.com/matt-richardson/home-assistant-qustodio/issues/83)) ([217e74e](https://github.com/matt-richardson/home-assistant-qustodio/commit/217e74e853473e7198a2460a3ab8ceac623207f5))
+* **deps:** update pre-commit hook pycqa/flake8 to v7.5.0 ([#84](https://github.com/matt-richardson/home-assistant-qustodio/issues/84)) ([ee7f64c](https://github.com/matt-richardson/home-assistant-qustodio/commit/ee7f64c140be6c4bd3477cf11e5730bdee4c8b11))
+* **deps:** update pre-commit hook pycqa/isort to v9 ([#88](https://github.com/matt-richardson/home-assistant-qustodio/issues/88)) ([124cba3](https://github.com/matt-richardson/home-assistant-qustodio/commit/124cba3d43228649f98ce9d9c82e629cdd147c2b))
+
 ## [5.0.2](https://github.com/matt-richardson/home-assistant-qustodio/compare/v5.0.1...v5.0.2) (2026-12-11)
 
 
