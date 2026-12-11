@@ -9,6 +9,9 @@
   "schedule": [
     "before 9am on monday"
   ],
+  "pre-commit": {
+    "enabled": true
+  },
   "packageRules": [
     {
       "description": "One PR for all workflow Action updates, majors included",

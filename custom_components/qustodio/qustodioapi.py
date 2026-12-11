@@ -782,7 +782,7 @@ class QustodioApi(QustodioRoutinesMixin):  # pylint: disable=too-many-instance-a
                     )
                 try:
                     return await response.json()
-                except (aiohttp.ContentTypeError, ValueError):
+                except aiohttp.ContentTypeError, ValueError:
                     return None
         except (
             QustodioAuthenticationError,
