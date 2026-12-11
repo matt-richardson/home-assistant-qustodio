@@ -105,7 +105,7 @@ class DeviceData:  # pylint: disable=too-many-instance-attributes
                     profile_id_int = int(profile_id)
             else:
                 return None
-        except (ValueError, IndexError, AttributeError):
+        except ValueError, IndexError, AttributeError:
             return None
 
         for user in self.users:
