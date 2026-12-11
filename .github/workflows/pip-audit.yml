@@ -1,0 +1,46 @@
+name: pip-audit
+# Checks the requirements in manifest.json (what Home Assistant installs for
+# this integration) against known vulnerabilities. Dependabot doesn't read
+# manifest.json, so nothing else checks them. The requirements are ranges, so
+# pip-audit resolves them to the newest matching versions: this catches a
+# vulnerable pin or a vulnerable latest release, not an old version a user
+# might still have. The weekly run matters most: new advisories arrive
+# whether or not this code changes. With no requirements there's nothing to
+# audit, and the job says so in its summary.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "0 21 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: Manifest requirements
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Extract requirements from manifest.json
+        id: requirements
+        run: |
+          jq -r '.requirements[]' custom_components/qustodio/manifest.json > manifest-requirements.txt
+          if [ -s manifest-requirements.txt ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "manifest.json has no requirements, so there is nothing to audit." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: pip-audit
+        if: steps.requirements.outputs.present == 'true'
+        uses: pypa/gh-action-pip-audit@1220774d901786e6f652ae159f7b6bc8fea6d266 # v1.1.0
+        with:
+          inputs: manifest-requirements.txt
