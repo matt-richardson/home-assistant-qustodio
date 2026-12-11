@@ -30,7 +30,7 @@ repos:
         files: ^(custom_components|tests)/.*\.py$
   # Python import sorting
   - repo: https://github.com/pycqa/isort
-    rev: 5.13.2
+    rev: 9.0.2
     hooks:
       - id: isort
         args: ['--profile', 'black', '--line-length', '120']
