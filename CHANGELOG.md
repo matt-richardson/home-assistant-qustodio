@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.2](https://github.com/matt-richardson/home-assistant-qustodio/compare/v5.0.1...v5.0.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update booyaka101/hass-breakage-radar action to v1.25.0 ([#67](https://github.com/matt-richardson/home-assistant-qustodio/issues/67)) ([a2486fc](https://github.com/matt-richardson/home-assistant-qustodio/commit/a2486fc5699140470f4fffe3e73c1d1a97b6501c))
+* mark the coordinator's raising error handlers NoReturn ([#73](https://github.com/matt-richardson/home-assistant-qustodio/issues/73)) ([620664f](https://github.com/matt-richardson/home-assistant-qustodio/commit/620664fd2a0f25e9254c0a009627a514c1c955c4))
+* read the device's config_entry_id, not the deprecated config_entries ([#76](https://github.com/matt-richardson/home-assistant-qustodio/issues/76)) ([17f1a56](https://github.com/matt-richardson/home-assistant-qustodio/commit/17f1a56c0abcb4d7c48591ff4760f5e855973d78))
+
 ## [5.0.1](https://github.com/matt-richardson/home-assistant-qustodio/compare/v5.0.0...v5.0.1) (2026-12-05)
 
 
