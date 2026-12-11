@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Breakage Radar
-        uses: Booyaka101/hass-breakage-radar@ebe1d3ba247f647ab827d003b0b202ba40e518bb # v1.25.0
+        uses: Booyaka101/hass-breakage-radar@60e60e53d1fbf409b7b16aa7c1f79d9cf6a5ea21 # v1.27.0
         with:
           # Fetch the published rules each run, so new removals are checked
           # without bumping the pinned version above.
