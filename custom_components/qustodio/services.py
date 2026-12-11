@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from functools import partial
 from typing import Any
 
-import probatio as vol
+import probatio
 from homeassistant.const import ATTR_DEVICE_ID
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import ServiceValidationError
@@ -212,24 +212,24 @@ ATTR_END_HOUR = "end_hour"
 # Voluptuous schemas
 # ---------------------------------------------------------------------------
 
-_MINUTES = vol.All(vol.Coerce(int), vol.Range(min=1, max=1440))
-_TARGET = {vol.Required(ATTR_DEVICE_ID): vol.All(cv.ensure_list, [cv.string])}
-_START_HOUR = vol.All(vol.Coerce(int), vol.Range(min=0, max=23))
-_END_HOUR = vol.All(vol.Coerce(int), vol.Range(min=1, max=24))
+_MINUTES = probatio.All(probatio.Coerce(int), probatio.Range(min=1, max=1440))
+_TARGET = {probatio.Required(ATTR_DEVICE_ID): probatio.All(cv.ensure_list, [cv.string])}
+_START_HOUR = probatio.All(probatio.Coerce(int), probatio.Range(min=0, max=23))
+_END_HOUR = probatio.All(probatio.Coerce(int), probatio.Range(min=1, max=24))
 
-SCHEMA_ADD_EXTRA_TIME = vol.Schema({**_TARGET, vol.Required(ATTR_MINUTES): _MINUTES})
-SCHEMA_PAUSE_INTERNET = vol.Schema({**_TARGET, vol.Required(ATTR_MINUTES): _MINUTES})
-SCHEMA_RESUME_INTERNET = vol.Schema(_TARGET)
-SCHEMA_CANCEL_EXTRA_TIME = vol.Schema(_TARGET)
-SCHEMA_ACTIVATE_ROUTINE = vol.Schema(
-    {**_TARGET, vol.Required(ATTR_ROUTINE): cv.string, vol.Required(ATTR_DURATION_MINUTES): _MINUTES}
+SCHEMA_ADD_EXTRA_TIME = probatio.Schema({**_TARGET, probatio.Required(ATTR_MINUTES): _MINUTES})
+SCHEMA_PAUSE_INTERNET = probatio.Schema({**_TARGET, probatio.Required(ATTR_MINUTES): _MINUTES})
+SCHEMA_RESUME_INTERNET = probatio.Schema(_TARGET)
+SCHEMA_CANCEL_EXTRA_TIME = probatio.Schema(_TARGET)
+SCHEMA_ACTIVATE_ROUTINE = probatio.Schema(
+    {**_TARGET, probatio.Required(ATTR_ROUTINE): cv.string, probatio.Required(ATTR_DURATION_MINUTES): _MINUTES}
 )
-SCHEMA_HOURS = vol.Schema(
+SCHEMA_HOURS = probatio.Schema(
     {
         **_TARGET,
-        vol.Required(ATTR_WEEKDAYS): vol.All(cv.ensure_list, [vol.In(RULES_WEEKDAY_CODES)]),
-        vol.Required(ATTR_START_HOUR): _START_HOUR,
-        vol.Required(ATTR_END_HOUR): _END_HOUR,
+        probatio.Required(ATTR_WEEKDAYS): probatio.All(cv.ensure_list, [probatio.In(RULES_WEEKDAY_CODES)]),
+        probatio.Required(ATTR_START_HOUR): _START_HOUR,
+        probatio.Required(ATTR_END_HOUR): _END_HOUR,
     }
 )
 
