@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta
 from typing import Any
 
 import aiohttp
+from homeassistant.util import dt as dt_util
 
 from .const import LOGIN_RESULT_OK, RULES_WEEKDAY_CODES, URL_ROUTINES, URL_RULES
 from .exceptions import (
@@ -536,7 +537,7 @@ class QustodioApi(QustodioRoutinesMixin):  # pylint: disable=too-many-instance-a
         hourly_data: list[dict[str, Any]] | None = None
         try:
             async with session.get(
-                URL_HOURLY_SUMMARY.format(self._account_uid, profile_uid, date.today()),
+                URL_HOURLY_SUMMARY.format(self._account_uid, profile_uid, dt_util.now().date()),
                 headers=headers,
             ) as response:
                 if response.status == 200:
@@ -684,7 +685,7 @@ class QustodioApi(QustodioRoutinesMixin):  # pylint: disable=too-many-instance-a
             profiles_data = await self._fetch_profiles(session, headers)
 
             # Process each profile
-            dow = RULES_WEEKDAY_CODES[datetime.today().weekday()]
+            dow = RULES_WEEKDAY_CODES[dt_util.now().weekday()]
             profiles_dict: dict[str, ProfileData] = {}
             for profile in profiles_data:
                 if "id" not in profile or "name" not in profile:

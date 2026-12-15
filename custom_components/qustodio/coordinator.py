@@ -10,6 +10,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_APP_USAGE_CACHE_INTERVAL,
@@ -443,9 +444,13 @@ class QustodioDataUpdateCoordinator(DataUpdateCoordinator):
             return
 
         now = datetime.now(timezone.utc)
+        # Qustodio days are local days: use Home Assistant's time zone, not UTC,
+        # or "today" is tomorrow in the evening west of UTC and the API refuses it.
+        today = dt_util.as_local(now).date()
 
-        # Check if we need to fetch (based on configured cache interval)
-        if self._last_app_fetch_date is not None:
+        # Check if we need to fetch (based on configured cache interval).
+        # A cache from an earlier local day is never reused.
+        if self._last_app_fetch_date is not None and dt_util.as_local(self._last_app_fetch_date).date() == today:
             time_since_last_fetch = now - self._last_app_fetch_date
             if time_since_last_fetch.total_seconds() < self._app_usage_cache_seconds:
                 # Use cached data
@@ -457,7 +462,6 @@ class QustodioDataUpdateCoordinator(DataUpdateCoordinator):
 
         try:
             app_usage_by_profile: dict[str, list[AppUsage]] = {}
-            today = now.date()
 
             # Fetch app usage for each profile
             for profile_id, profile in data.profiles.items():

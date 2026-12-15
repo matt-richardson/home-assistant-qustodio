@@ -955,3 +955,82 @@ async def test_failed_update_does_not_sync_device_names(
         await coordinator._async_update_data()
 
     mock_sync.assert_not_called()
+
+
+class TestAppUsageLocalDate:
+    """App usage is requested for the local day, in Home Assistant's time zone."""
+
+    @pytest.fixture
+    def eastern_time_zone(self):
+        """Set Home Assistant's time zone to US Eastern for the test."""
+        from homeassistant.util import dt as dt_util
+
+        original = dt_util.get_default_time_zone()
+        dt_util.set_default_time_zone(dt_util.get_time_zone("America/New_York"))
+        yield
+        dt_util.set_default_time_zone(original)
+
+    @staticmethod
+    def _coordinator_data() -> CoordinatorData:
+        from custom_components.qustodio.models import ProfileData
+
+        profile = ProfileData(
+            id="profile_1",
+            uid="uid1",
+            name="Child One",
+            device_count=1,
+            device_ids=[1],
+            raw_data={"id": 1, "uid": "uid1", "name": "Child One"},
+        )
+        return CoordinatorData(profiles={"profile_1": profile}, devices={}, app_usage=None)
+
+    @patch("custom_components.qustodio.coordinator.ir.async_delete_issue")
+    async def test_evening_requests_local_date_not_utc_date(
+        self,
+        _mock_delete_issue: Mock,
+        eastern_time_zone: None,
+        mock_hass: HomeAssistant,
+        mock_qustodio_api: AsyncMock,
+        mock_config_entry: Any,
+    ) -> None:
+        """At 9 PM Eastern on Dec 14 it's already Dec 15 in UTC; ask for Dec 14."""
+        from datetime import date
+
+        from freezegun import freeze_time
+
+        mock_qustodio_api.get_data.return_value = self._coordinator_data()
+        mock_qustodio_api.get_app_usage.return_value = {"items": [], "questionable_count": 0}
+        coordinator = QustodioDataUpdateCoordinator(mock_hass, mock_qustodio_api, mock_config_entry)
+
+        with freeze_time("2026-12-15T02:00:00+00:00"):
+            await coordinator._async_update_data()
+
+        kwargs = mock_qustodio_api.get_app_usage.call_args.kwargs
+        assert kwargs["min_date"] == date(2026, 12, 14)
+        assert kwargs["max_date"] == date(2026, 12, 14)
+
+    @patch("custom_components.qustodio.coordinator.ir.async_delete_issue")
+    async def test_cache_not_reused_after_local_midnight(
+        self,
+        _mock_delete_issue: Mock,
+        eastern_time_zone: None,
+        mock_hass: HomeAssistant,
+        mock_qustodio_api: AsyncMock,
+        mock_config_entry: Any,
+    ) -> None:
+        """Yesterday's app list is not served after local midnight, even within the cache interval."""
+        from datetime import date
+
+        from freezegun import freeze_time
+
+        mock_qustodio_api.get_data.return_value = self._coordinator_data()
+        mock_qustodio_api.get_app_usage.return_value = {"items": [], "questionable_count": 0}
+        coordinator = QustodioDataUpdateCoordinator(mock_hass, mock_qustodio_api, mock_config_entry)
+
+        with freeze_time("2026-12-15T04:55:00+00:00"):  # 11:55 PM Eastern, Dec 14
+            await coordinator._async_update_data()
+        with freeze_time("2026-12-15T05:05:00+00:00"):  # 12:05 AM Eastern, Dec 15
+            await coordinator._async_update_data()
+
+        assert mock_qustodio_api.get_app_usage.call_count == 2
+        assert mock_qustodio_api.get_app_usage.call_args.kwargs["min_date"] == date(2026, 12, 15)
