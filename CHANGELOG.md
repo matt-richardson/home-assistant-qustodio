@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.4](https://github.com/matt-richardson/home-assistant-qustodio/compare/v5.0.3...v5.0.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update booyaka101/hass-breakage-radar action to v1.29.4 ([#90](https://github.com/matt-richardson/home-assistant-qustodio/issues/90)) ([0d8e941](https://github.com/matt-richardson/home-assistant-qustodio/commit/0d8e94166a197f3270d66723af7afa6812319dfa))
+* use Home Assistant's time zone for today's app usage and screen time ([#91](https://github.com/matt-richardson/home-assistant-qustodio/issues/91)) ([e8ac579](https://github.com/matt-richardson/home-assistant-qustodio/commit/e8ac5795477d9f00a48d5974fcbbde14e6a2ac19))
+
 ## [5.0.3](https://github.com/matt-richardson/home-assistant-qustodio/compare/v5.0.2...v5.0.3) (2026-12-11)
 
 
