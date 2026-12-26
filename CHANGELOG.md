@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.5](https://github.com/matt-richardson/home-assistant-qustodio/compare/v5.0.4...v5.0.5) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** keep habluetooth below 10 for the tests ([45c7933](https://github.com/matt-richardson/home-assistant-qustodio/commit/45c793355d5682f14a062ed95abd12636fb9d722))
+* **deps:** update booyaka101/hass-breakage-radar action to v1.30.0 ([#93](https://github.com/matt-richardson/home-assistant-qustodio/issues/93)) ([c4ae048](https://github.com/matt-richardson/home-assistant-qustodio/commit/c4ae048de18dc4b56058c4e65563b1eb7e3a972e))
+* **deps:** update pre-commit hook pre-commit/mirrors-mypy to v2.5.0 ([#94](https://github.com/matt-richardson/home-assistant-qustodio/issues/94)) ([9233588](https://github.com/matt-richardson/home-assistant-qustodio/commit/923358896094c1215ff5fed51dd5a0b07249fbd3))
+
 ## [5.0.4](https://github.com/matt-richardson/home-assistant-qustodio/compare/v5.0.3...v5.0.4) (2026-12-16)
 
 
