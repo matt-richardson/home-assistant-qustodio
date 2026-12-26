@@ -34,6 +34,10 @@ nodeenv
 # Real Home Assistant test harness (hass, MockConfigEntry, registries). Each release pins
 # one exact homeassistant version, so bump it together with the HA version under test.
 pytest-homeassistant-custom-component==0.13.375
+# habluetooth 10 removed habluetooth.util.recover_adapter, which this harness's fixtures
+# patch for every test, and nothing else here pins habluetooth. Drop this once a
+# pytest-homeassistant-custom-component release no longer patches it.
+habluetooth<10
 
 # Additional testing utilities
 freezegun  # For date/time mocking
