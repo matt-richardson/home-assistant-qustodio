@@ -23,12 +23,11 @@ latest Home Assistant release.
 
 ## Installation
 
-### HACS (Recommended)
+### Marketplace (Recommended)
 
-1. Ensure [HACS](https://hacs.xyz/) is installed
-2. Search for "Qustodio" in the HACS Integrations store
-3. Click "Download"
-4. Restart Home Assistant
+1. Search for "Qustodio" in the Marketplace (Settings > Marketplace, previously HACS)
+2. Click "Download"
+3. Restart Home Assistant
 
 ### Manual Installation
 
